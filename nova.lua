@@ -1,8 +1,21 @@
 --!nonstrict
 local P=game:GetService("Players")local R=game:GetService("RunService")local U=game:GetService("UserInputService")local T=game:GetService("TweenService")local L=game:GetService("Lighting")local H=game:GetService("HttpService")local TS=game:GetService("TextService")local VU=game:GetService("VirtualUser")
-local CG do local ok,s=pcall(function()return game:GetService("CoreGui")end)CG=ok and s or nil end
-local LP=P.LocalPlayer
-local env do local ok,g=pcall(function()return getgenv and getgenv()end)if ok and type(g)=="table"then env=g else local ok2,f=pcall(function()return getfenv and getfenv()end)env=(ok2 and type(f)=="table")and f or _G end if type(env.__nova_unload)=="function"then pcall(env.__nova_unload)end end
+
+local CG
+local okCG, svcCG = pcall(function() return game:GetService("CoreGui") end)
+CG = okCG and svcCG or nil
+
+local LP = P.LocalPlayer
+local env
+local okEnv, g = pcall(function() return getgenv and getgenv() end)
+if okEnv and type(g) == "table" then 
+    env = g 
+else 
+    local ok2, f = pcall(function() return getfenv and getfenv() end)
+    env = (ok2 and type(f) == "table") and f or _G 
+end
+if type(env.__nova_unload) == "function" then pcall(env.__nova_unload) end
+
 local MK=Enum.KeyCode.RightShift local PK=Enum.KeyCode.End local CP="nova/config.json" local LS=10 local LIM={SPEED_MAX=22,REACH_MAX=11,KILLAURA_RANGE=11,HITBOX_SCALE=6,FLY_HSPEED=30,FLY_VSPEED=18,VELOCITY_DAMP=0.30,NOFALL_THRESH=-80,CPS_MAX=10} local ST={diamond=5,emerald=4,iron=3,stone=2,wood=1}
 local Game={} Game.isBed=function(i)local n=i.Name:lower()return n:find("bed",1,true)~=nil and n:find("bedrock",1,true)==nil end Game.isChest=function(i)return i.Name:lower():find("chest",1,true)~=nil end
 local Conn={}local drag={}local unloaded=false local menuOpen=false local winFocus=true local lastMouse=0 local Shared={noDampUntil=0} local notify=function(_)end local refreshRoutes=function()end
